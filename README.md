@@ -6,10 +6,7 @@ Open the [wedding invitation on GitHub Pages](https://brunocampos01.github.io/bo
 
 ## Photo preview
 
-<p>
-  <img src="upload/folder/36091/edit-image.jpg_36091_edit_main1.jpg" width="220" alt="The couple sitting together on a wooden bench in their wedding attire">
-  <img src="upload/folder/36091/04.jpg_36091_1000_main8.jpg" width="220" alt="The couple smiling and holding two small plush toys">
-</p>
+<img src="upload/folder/36091/edit-image.jpg_36091_edit_main1.jpg" width="220" alt="The couple sitting together on a wooden bench in their wedding attire">
 
 ## Run the site locally
 
