@@ -1,7 +1,7 @@
 
 @font-face {
     font-family: 'NanumMyeongjo';
-    src: url('/resources/assets/font2/NanumMyeongjo.woff') format('woff');
+    src: url('NanumMyeongjo.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }
@@ -15,7 +15,7 @@
 
 @font-face {
     font-family: 'GowunBatang';
-    src: url('/resources/assets/font2/GowunBatang-Regular.woff') format('woff');
+    src: url('GowunBatang-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }

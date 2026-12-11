@@ -7,17 +7,18 @@
     <meta charset="UTF-8">
     <title>파스텔 무비 - 모바일 청첩장</title>
     <meta name="google" content="notranslate">
+    <link rel="icon" type="image/jpeg" href="upload/folder/36091/edit-image.jpg_36091_edit_main1.jpg">
     <meta property="og:title" content="브루노 ♥ 노현진 결혼합니다." />
     <meta property="og:description" content="8월 15일 토요일 오전 11시 40분" />
     <meta property="og:image" content="https://pwinvitation.com/upload/folder/36091/12.jpg_36091_1000_main1.jpg?t=1787203732305" /> <!-- 썸네일 이미지 URL -->
     <meta property="og:url" content="https://pwinvitation.com/cCnUfOBUfCMf" />
     
-<link rel="stylesheet" href="resources/assets/font2/font.css?ver=20240823">
+<link rel="stylesheet" href="resources/assets/font2/font.css?ver=20240823-2">
 <link rel="stylesheet" href="resources/assets/main-cover-fonts/font.css">
-<link rel="stylesheet" href="resources/assets/font/pretendard.css?ver=20240802">
+<link rel="stylesheet" href="resources/assets/font/pretendard.css?ver=20240802-2">
 <link rel="stylesheet" href="resources/css/font-awesome.all.min.css?ver=20251215">
-<link rel="stylesheet" href="resources/user/css/common.css?ver=20250428v2">
-<link rel="stylesheet" href="resources/user/css/main.css?ver=20241217">
+<link rel="stylesheet" href="resources/user/css/common.css?ver=20250428v2-2">
+<link rel="stylesheet" href="resources/user/css/main.css?ver=20241217-2">
 <link rel="stylesheet" href="resources/css/swiper-bundle.min.css"/>
 <link rel="stylesheet" href="resources/css/owl.carousel.min.css">
 <link rel="stylesheet" href="resources/css/owl.theme.default.min.css">
@@ -30,8 +31,6 @@
 	<!-- 0808스크롤효과 -->
     <link href="resources/css/aos.css?ver=20260220" rel="stylesheet">
     <script src="resources/js/aos.js"></script>
-	 <!-- 네이버 지도 -->
-	<script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=bhjmqgd572&submodules=geocoder"></script>
     <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
     <!-- 애니메이션 효과 -->
 	<link rel="stylesheet" href="resources/user/css/animate.min.css" />
@@ -48,7 +47,6 @@
 </head>
 <style>
 	
-	.selected-icon3 { color: #fff; background: url(/resources/img/icon/icon-blur.png) no-repeat center center; background-size: 40px auto; }
 	.lottie{background-color: #0000002a; position: fixed;top: 0;left: 50%;width: 100%;transform: translateX(-50%);max-width: 480px;z-index: 9999;}
 	.scroll-off { overflow: hidden; }
 	.body-none { display:none; }
@@ -1086,49 +1084,41 @@
     <section style="overflow-y: unset; " id="invitation_section">
         <div class="main sample-popup">
         	
-            <a href="javascript:volumeStatus();" class="icon-volume" style="z-index: 999;">
-			    <img src="resources/img/icon/icon-volume-off.png" alt="" id="invitation_volume_icon">
-			</a>
-			<div class="video" data-aos="fade-up" data-aos-easing="linear" data-aos-duration="1500" data-aos-once="true" style="display:none;">
-			    <audio autoplay loop playsinline muted id="myVideo" controls controlsList="nodownload">
-			        <source src="resources/video/video-bg-03.mp3" type="audio/mpeg">
-			    </audio>
-			</div>
-			<script>
-			    document.addEventListener('DOMContentLoaded', (event) => {
-			    	var videoElement = document.getElementById('myVideo');
+            <button type="button" class="icon-volume" aria-label="배경 음악" aria-pressed="false">
+                <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i>
+            </button>
+            <audio loop playsinline preload="none" id="myVideo" hidden>
+                <source src="resources/video/video-bg-03.mp3" type="audio/mpeg">
+            </audio>
+            <script>
+                (() => {
+                    const audio = document.getElementById('myVideo');
+                    const button = document.querySelector('.icon-volume');
+                    const icon = button.querySelector('i');
 
-			        
-				        videoElement.muted = false; // 음소거 해제
-			            videoElement.loop = true;   // 반복 재생 강제
-			            videoElement.play(); // 재생 시작
-			            $("#invitation_volume_icon").attr('src', 'resources/img/icon/icon-volume.png');
-			        
-			    });
+                    function updateVolumeIcon() {
+                        const playing = !audio.paused;
+                        button.setAttribute('aria-pressed', String(playing));
+                        icon.classList.toggle('fa-volume-high', playing);
+                        icon.classList.toggle('fa-volume-xmark', !playing);
+                    }
 
-	            var last_music = false;
-			    function volumeStatus(){
-			        const videoElement = document.getElementById('myVideo');
-			        
-			        // 음소거 상태를 제어
-			        if (videoElement.muted) {
-			            videoElement.muted = false; // 음소거 해제
-			            videoElement.loop = true;   // 반복 재생 강제
-			            videoElement.play(); // 재생 시작
-			            last_music = true;
-			            $("#invitation_volume_icon").attr('src', 'resources/img/icon/icon-volume.png');
-			        } else {
-			            videoElement.muted = true; // 음소거 설정
-			            videoElement.pause(); // 재생 정지
-			            last_music = false;
-			            $("#invitation_volume_icon").attr('src', 'resources/img/icon/icon-volume-off.png');
-			        }
-			    }
-			    
-			    function isVideoPlaying(video) {
-			        return !video.paused && !video.muted; // 재생 중이며 음소거 상태가 아닐 경우
-			    }
-			</script>
+                    function playMusic() {
+                        audio.play().catch(updateVolumeIcon);
+                    }
+
+                    audio.addEventListener('playing', updateVolumeIcon);
+                    audio.addEventListener('pause', updateVolumeIcon);
+                    button.addEventListener('click', () => {
+                        if (audio.paused) {
+                            playMusic();
+                        } else {
+                            audio.pause();
+                        }
+                    });
+                    document.addEventListener('DOMContentLoaded', playMusic);
+                })();
+            </script>
             
             
             <div class="sample-main">
@@ -1701,49 +1691,14 @@
                     
                     
                     
-                    <div class="map-box" style="display: flex;" data-aos="fade-up" data-aos-easing="linear" data-aos-duration="1500" data-aos-once="true"><!-- 0808스크롤효과추가 -->
-                    	<div id="main10_map" style="width:100%; height: 300px;"></div>
+                    <div class="map-box" style="display: flex;" data-aos="fade-up" data-aos-easing="linear" data-aos-duration="1500" data-aos-once="true">
+                        <iframe id="main10_map"
+                            title="대구 MH 컨벤션 웨딩 위치 지도"
+                            src="https://www.openstreetmap.org/export/embed.html?bbox=128.6207%2C35.8642%2C128.6337%2C35.8716&amp;layer=mapnik&amp;marker=35.8678764%2C128.6272017"
+                            loading="lazy"
+                            style="width: 100%; height: 300px; border: 0;">
+                        </iframe>
                     </div>
-                    <script>
-	                    window.addEventListener('load', function() {
-							mapLoad();
-	                    });
-							
-						function mapLoad(){
-							var marker = null; // 전역 변수로 마커를 관리
-					    	
-					        var main10_map = new naver.maps.Map('main10_map', {
-					            center: new naver.maps.LatLng('35.8678764', '128.6272017'), // 초기값 (서울 시청 좌표)
-					            zoom: 15,
-					            zoomControl: true, // 확대/축소 컨트롤을 활성화
-					            zoomControlOptions: {
-					                position: naver.maps.Position.RIGHT_TOP // 컨트롤 위치를 오른쪽 중간으로 설정
-					            },
-					            disableDoubleTapZoom: true, // 더블탭 확대 비활성화 여부 (false: 활성화)
-					            disableDoubleClickZoom: true, // 더블클릭 확대 비활성화 여부 (false: 활성화)
-					            disableTwoFingerTapZoom: true // 두 손가락 탭으로 확대 비활성화 여부 (false: 활성화
-					        });
-					    	
-					    	main10_moveMap();
-					     	
-					        function main10_moveMap() {
-					            var center = main10_map.getCenter(); // 지도의 현재 중심 좌표 가져오기
-					            var lat = center.lat();
-					            var lng = center.lng();
-					
-					            if (marker) {
-					                // 기존 마커가 있으면 위치를 업데이트
-					                marker.setPosition(new naver.maps.LatLng(lat, lng));
-					            } else {
-					                // 마커가 없으면 새로 추가
-					                marker = new naver.maps.Marker({
-					                    position: new naver.maps.LatLng(lat, lng),
-					                    map: main10_map
-					                });
-					            }
-					        }
-						}
-				    </script>
                     
 					
 					
