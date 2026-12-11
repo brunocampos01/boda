@@ -4902,10 +4902,6 @@ html.set-fs-large .cherry .quote {
 	width: 204px;
 	height: 38px;
 	margin: 0 auto;
-	background-image: url(../images/theme/saebom/bg_title_intro_new.png?1);
-	background-repeat: no-repeat;
-	background-position: 50%;
-	background-size: 204px 38px;
 	padding-left: 8px;
 	padding-right: 10px;
 }
